@@ -26,6 +26,10 @@ jobs:
           python3 -m http.server 8231 --bind 127.0.0.1 --directory site &
           python3 tests/check.py
           python3 tests/portable.py previews/SeedSight.html
+      - name: Verify public repository metadata
+        env:
+          ATLAS_READ_TOKEN: ${{ github.token }}
+        run: |
           python3 tests/build.py --refresh
           cat candidate.json
       - if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'

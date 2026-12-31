@@ -1,6 +1,6 @@
 """Build a reviewed static atlas. Fetch only public repository metadata."""
 from pathlib import Path
-import json,re,shutil,sys,urllib.request
+import os,json,re,shutil,sys,urllib.request
 root=Path('site')
 world=json.loads((root/'world.json').read_text())
 assert world['repositories']==['flutter_flexi','AndroidAutomotive']
@@ -18,7 +18,10 @@ assert sum((root/f).stat().st_size for f in files)<600000
 if '--refresh' in sys.argv:
     rows=[]
     for name in world['repositories']:
-        with urllib.request.urlopen('https://api.github.com/repos/akshaySavanoor/'+name,timeout=10) as response:
+        request=urllib.request.Request('https://api.github.com/repos/akshaySavanoor/'+name)
+        if os.getenv('ATLAS_READ_TOKEN'):
+            request.add_unredirected_header('Authorization','Bearer '+os.environ['ATLAS_READ_TOKEN'])
+        with urllib.request.urlopen(request,timeout=10) as response:
             repo=json.load(response)
         assert repo['private'] is False and repo['fork'] is False
         assert repo['html_url']==world['projects'][name]
