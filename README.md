@@ -1,96 +1,53 @@
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6F42C1,100:1a1440&height=180&section=header&text=Hey,%20I'm%20Akshay%20%F0%9F%91%8B&fontSize=38&fontColor=ffffff&animation=fadeIn&fontAlignY=38" width="100%" />
-</p>
+[![SeedSight • The Creator’s World — an emerald lens above five connected tidal islands](site/hero.png)](https://seedsight.app/)
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com/?lines=Software+Development+Engineer;Flutter+%26+Android+Engineer;Exploring+Android+Automotive+OS+(AAOS);&font=Fira+Code&center=true&width=600&height=45&color=6F42C1&vCenter=true&size=20" alt="typing-svg" />
-</p>
+# Akshay Savanoor
+**Software Engineer | Creator of [SeedSight.app](https://seedsight.app/)**
 
-<p align="center">
-  Flutter &amp; Android engineer building production-grade, enterprise mobile applications —
-  with a growing focus on <b>Android platform internals</b> and <b>Android Automotive OS (AAOS)</b>.
-</p>
+*Every engineer has a story. Mine is a world.*
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/akshay-%E2%80%8E-967591236/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="https://medium.com/@akshaysavanoor" target="_blank">
-    <img src="https://img.shields.io/badge/Medium-12100E?style=for-the-badge&logo=medium&logoColor=white" />
-  </a>
-  <a href="mailto:akshaysavanoor@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
-</p>
+[◈ Visit SeedSight.app](https://seedsight.app/) · [Explore my world](#explore-my-world) · [Generate your own world](#generate-your-own-world) · [Projects](#engineering-inventory) · [Challenges](#engineering-challenges) · [About](#about-the-creator)
 
-<br/>
+## 01　SeedSight Grand Observatory
 
-## 🚀 About Me
+I built [**SeedSight.app**](https://seedsight.app/) for the moment a flat map leaves you wondering what it would feel like to stand there.
 
-- 💼 Software Development Engineer with **3+ years** building enterprise-grade **Flutter, Dart, Kotlin, and native Android** applications
-- 🏭 Shipped production features across **healthcare, retail POS, industrial monitoring, and renewable energy**
-- 🏎️ Self-directed exploration of **Android Automotive OS (AAOS)** — Google's design guidelines, Vehicle HAL (VHAL), and app templates
-- 🧬 Working knowledge of **Android platform internals** — Binder/IPC, JNI, Zygote, AOSP architecture — and **C++**
-- ⚡ Root-cause performance debugger — from profiling ANRs to fixing algorithmic bottlenecks and CPU hot paths
-- 🧱 Comfortable owning architecture end-to-end — Clean Architecture, BLoC/Cubit, Server-Driven UI (SDUI)
-- 🤝 Mentor newer engineers on codebase, architecture, and best practices
-- 🌱 Open-source contributor and continuous learner
+Find biomes, structures and slime chunks on a Java Edition seed map. Walk the generated terrain in 3D, or open a world save privately in your browser.
 
-<br/>
+**[Open the world viewer ↗](https://seedsight.app/)**
 
-## 🌟 Open Source & Independent Work
+## Explore my world
 
-**flexi_ui** — Flutter Package for Adaptive UI
-Reusable Flutter package for building responsive and adaptive layouts across mobile, tablet, and web.
-🔗 [pub.dev/packages/flexi_ui](https://pub.dev/packages/flexi_ui)
+[Full map](previews/desktop.png) · [Pocket atlas](previews/mobile.png) · [World data](site/world.json) · Survey updated 31 December 2026
 
-**Android Automotive OS Exploration**
-Independent, hands-on exploration of AAOS — design guidelines, Vehicle HAL (VHAL), and media/navigation app templates — as self-driven preparation for automotive platform engineering.
-🔗 [github.com/akshaySavanoor/AndroidAutomotive](https://github.com/akshaySavanoor/AndroidAutomotive)
+[Download the playable world](https://github.com/akshaySavanoor/akshaySavanoor/raw/refs/heads/main/previews/SeedSight.html) and open the HTML file in your browser. Choose any numbered island. Only the GitHub survey and external links need internet access.
 
-<br/>
+## Engineering inventory
 
-## 🛠 Tech Stack
+Island | Field equipment | Evidence
+---|---|---
+01 | ![](previews/item0.svg) Terrain lens · independent product | [SeedSight](https://seedsight.app/)
+02 | ![](previews/item1.svg) Layout archive · Flutter and Dart | [Flexi UI](https://github.com/akshaySavanoor/flutter_flexi) · [State preservation fixes](https://github.com/akshaySavanoor/flutter_flexi/commit/79630711e82f4d99450defdd99801a52169e3389)
+03 | ![](previews/item2.svg) Signal relay · Android Automotive learning | [Template notes](https://github.com/akshaySavanoor/AndroidAutomotive)
+04–05 | ![](previews/item3.svg) Lifecycle prism · teaching experiment | [Simulation source](site/engine.js)
 
-**Mobile**
-<img src="https://skillicons.dev/icons?i=flutter,dart,kotlin,androidstudio" />
+## Engineering challenges
 
-**Languages**
-<img src="https://skillicons.dev/icons?i=cpp,python" />
+Two resources open on every mount. Only one closes. After six unmounts, how many remain?
 
-**Tools & Workflow**
-<img src="https://skillicons.dev/icons?i=git,github,gitlab,bitbucket,vscode" />
+<details><summary>Inspect the leak</summary>
 
-**Architecture** Clean Architecture · BLoC/Cubit · Atomic Design · Server-Driven UI (SDUI) · Responsive & Tablet Layouts
+Six remain. Visit Memory Cavern to release both owners, recover the prism and light the crystals. Try building a dashboard at the Workshop next.
 
-**Android Internals** Binder/IPC · JNI · Zygote · AOSP Architecture
+</details>
 
-**Performance** App Profiling · ANR/CPU Bottleneck Diagnosis · Algorithmic Complexity Optimization
+## Generate your own world
 
-**Integrations** NFC · Barcode Scanning · Biometric Authentication · Zebra/Sunmi Printer Integration
+Choose **Generate your world** in the Observatory. Enter a public GitHub handle to chart repository islands and save a [portable survey](WORLD_GENERATION.md).
 
-**AI-Assisted Development** GitHub Copilot · ChatGPT · Claude · Gemini · AI Agent Workflows
+## About the creator
 
-<br/>
+I build production Flutter and Android applications. I’m studying Android platform internals and Android Automotive OS.
 
-## 📌 Professional Work (Enterprise Production Systems)
+[Email](mailto:akshaysavanoor@gmail.com) · [GitHub](https://github.com/akshaySavanoor)
 
-| Project | Domain | Highlights |
-|---|---|---|
-| **ContiPlus** | Industrial Monitoring | Clean Architecture migration, ANR root-cause & fix, reusable components |
-| **Enphase EnlOne** | Renewable Energy | Server-Driven UI (SDUI) for backend-controlled, releaseless UI updates |
-| **Semnox POS** | Retail POS | Desktop → tablet/mobile POS conversion, NFC/barcode/printer integrations |
-| **Mangalore Tourism** | Travel & Web | Responsive Flutter web platform across mobile, tablet, and desktop |
-| **Montefiore RestoreMe** | Healthcare | Biometric-secured Android app for cancer patient care |
-
-<br/>
-
-## 🌱 Currently Exploring
-
-- 🏎️ Android Automotive OS (AAOS) — VHAL, car UI constraints, media/navigation templates
-- 🧬 Android platform internals — Binder, JNI, Zygote, AOSP
-- ⚙️ System design for large-scale mobile applications
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1a1440,100:6F42C1&height=100&section=footer" width="100%" />
-</p>
+Independent project. Not affiliated with or approved by Mojang or Microsoft.
