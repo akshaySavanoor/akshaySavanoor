@@ -5,7 +5,7 @@
 
 *Every engineer has a story. Mine is a world.*
 
-[◈ Visit SeedSight.app](https://seedsight.app/) · [Explore my world](#explore-my-world) · [Generate your own world](#generate-your-own-world) · [Projects](#engineering-inventory) · [Challenges](#engineering-challenges) · [About](#about-the-creator)
+[◈ Visit SeedSight.app](https://seedsight.app/) · [Explore my world](https://akshaysavanoor.github.io/akshaySavanoor/) · [Generate your own world](#generate-your-own-world) · [Projects](#engineering-inventory) · [Challenges](#engineering-challenges) · [About](#about-the-creator)
 
 ## 01　SeedSight Grand Observatory
 
@@ -19,7 +19,9 @@ Find biomes, structures and slime chunks on a Java Edition seed map. Walk the ge
 
 [Full map](previews/desktop.png) · [Pocket atlas](previews/mobile.png) · [World data](site/world.json) · Survey updated 31 December 2026
 
-[Download the playable world](https://github.com/akshaySavanoor/akshaySavanoor/raw/refs/heads/main/previews/SeedSight.html) and open the HTML file in your browser. Choose any numbered island. Only the GitHub survey and external links need internet access.
+**[Play in your browser ↗](https://akshaysavanoor.github.io/akshaySavanoor/)**
+
+For offline exploration, [download the playable world](https://github.com/akshaySavanoor/akshaySavanoor/raw/refs/heads/main/previews/SeedSight.html) and open the HTML file in your browser. Choose any numbered island. Only the GitHub survey and external links need internet access.
 
 ## Engineering inventory
 
