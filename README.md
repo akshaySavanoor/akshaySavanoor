@@ -1,55 +1,36 @@
-[![SeedSight • The Creator’s World — an emerald lens above five connected tidal islands](site/hero.png)](https://seedsight.app/)
+<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="valley/summer.jpg"><source media="(max-width: 767px)" type="image/webp" srcset="valley/loop-630.webp"><source type="image/webp" srcset="valley/loop-840.webp"><img width="100%" src="valley/summer.jpg" alt="A river winds past the SeedSight farm and bridge beneath mountain peaks"></picture></p>
 
-# Akshay Savanoor
-**Software Engineer | Creator of [SeedSight.app](https://seedsight.app/)**
+<p><a href="https://seedsight.app/"><img width="100%" src="site/art/mast.svg" alt="Open SeedSight.app, created by Akshay Savanoor"></a></p>
 
-*Every engineer has a story. Mine is a world.*
+<p>I'm <strong>Akshay Savanoor</strong>, an Android and Flutter engineer and the creator of <a href="https://seedsight.app/">SeedSight.app</a>.</p>
 
-[◈ Visit SeedSight.app](https://seedsight.app/) · [Explore my world](https://akshaysavanoor.github.io/akshaySavanoor/) · [Generate your own world](#generate-your-own-world) · [Projects](#engineering-inventory) · [Challenges](#engineering-challenges) · [About](#about-the-creator)
+<p align="center"><strong><a href="https://akshaysavanoor.github.io/akshaySavanoor/#map">Explore My World</a>　·　<a href="https://akshaysavanoor.github.io/akshaySavanoor/#generate">Generate Your World</a></strong></p>
 
-## 01　SeedSight Grand Observatory
+<p align="center"><a href="#map"><picture><source media="(max-width: 767px)" srcset="site/art/map-m.svg"><img width="24%" src="site/art/map.svg" alt="SeedSight showcase"></picture></a><a href="#tools"><picture><source media="(max-width: 767px)" srcset="site/art/tools-m.svg"><img width="24%" src="site/art/tools.svg" alt="Developer inventory"></picture></a><a href="#worlds"><picture><source media="(max-width: 767px)" srcset="site/art/worlds-m.svg"><img width="24%" src="site/art/worlds.svg" alt="Project selection"></picture></a><a href="#contact"><picture><source media="(max-width: 767px)" srcset="site/art/email-m.svg"><img width="24%" src="site/art/email.svg" alt="Contact Akshay"></picture></a></p>
 
-I built [**SeedSight.app**](https://seedsight.app/) for the moment a flat map leaves you wondering what it would feel like to stand there.
+<p><a name="map"></a><strong>SeedSight</strong> · I built a way to scout a Java world before settling in. Find villages and biomes on the seed map, then check the slopes and riverbanks in 3D.</p>
 
-Find biomes, structures and slime chunks on a Java Edition seed map. Walk the generated terrain in 3D, or open a world save privately in your browser.
+<p><a href="https://seedsight.app/"><picture><source media="(max-width: 767px)" srcset="profile/assets/showcase-mobile.png"><img width="100%" src="profile/assets/showcase-desktop.png" alt="SeedSight screenshots showing biome colors and structure markers on the map, then terrain in the 3D viewer"></picture></a></p>
 
-**[Open the world viewer ↗](https://seedsight.app/)**
+<p><sub>SeedSight 3D view, cropped · Pixel Perfection Fidelity by souralien, based on XSSheep and contributors · <a href="https://seedsight.app/credits.html">Credits</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></sub></p>
 
-## Explore my world
+<p><a name="tools"></a><picture><source media="(max-width: 767px)" srcset="site/art/inventory-m.svg"><img width="100%" src="site/art/inventory.svg" alt="Android, Kotlin, Flutter, Dart, C++, Linux, Git, layouts, debugging, builds, AAOS and AOSP"></picture></p>
 
-[Full map](previews/desktop.png) · [Pocket atlas](previews/mobile.png) · [World data](site/world.json) · Survey updated 31 December 2026
+<p><strong>Production work</strong> · I build Android apps in Kotlin and Flutter apps in Dart. I use Clean Architecture and BLoC/Cubit, implement server-driven UI and profile CPU bottlenecks to reduce application not responding (ANR) events.</p>
 
-**[Play in your browser ↗](https://akshaysavanoor.github.io/akshaySavanoor/)**
+<p><strong>Independent study</strong> · I'm exploring Android Automotive OS, AOSP and Binder while learning C++ and Linux internals.</p>
 
-For offline exploration, [download the playable world](https://github.com/akshaySavanoor/akshaySavanoor/raw/refs/heads/main/previews/SeedSight.html) and open the HTML file in your browser. Choose any numbered island. Only the GitHub survey and external links need internet access.
+<p><a name="worlds"></a><strong>Select a project</strong></p>
 
-## Engineering inventory
+<p><a href="https://seedsight.app/"><picture><source media="(max-width: 767px)" srcset="site/art/seed-m.svg"><img width="100%" src="site/art/seed.svg" alt="SeedSight · Explore the Java seed map and 3D terrain"></picture></a></p>
 
-Island | Field equipment | Evidence
----|---|---
-01 | ![](previews/item0.svg) Terrain lens · independent product | [SeedSight](https://seedsight.app/)
-02 | ![](previews/item1.svg) Layout archive · Flutter and Dart | [Flexi UI](https://github.com/akshaySavanoor/flutter_flexi) · [State preservation fixes](https://github.com/akshaySavanoor/flutter_flexi/commit/79630711e82f4d99450defdd99801a52169e3389)
-03 | ![](previews/item2.svg) Signal relay · Android Automotive learning | [Template notes](https://github.com/akshaySavanoor/AndroidAutomotive)
-04–05 | ![](previews/item3.svg) Lifecycle prism · teaching experiment | [Simulation source](site/engine.js)
+<p><a href="https://github.com/akshaySavanoor/flutter_flexi"><picture><source media="(max-width: 767px)" srcset="site/art/flex-m.svg"><img width="100%" src="site/art/flex.svg" alt="Flexi UI · Adaptive Flutter layouts on GitHub"></picture></a></p>
 
-## Engineering challenges
+<p><a href="https://github.com/akshaySavanoor/AndroidAutomotive"><picture><source media="(max-width: 767px)" srcset="site/art/auto-m.svg"><img width="100%" src="site/art/auto.svg" alt="Android Automotive · Kotlin app template experiments on GitHub"></picture></a></p>
 
-Two resources open on every mount. Only one closes. After six unmounts, how many remain?
+<p><picture><source media="(max-width: 767px)" srcset="site/art/branches-m.svg"><img width="100%" src="site/art/branches.svg" alt="Engineering advancements branching from app development into a package, an independent product and automotive study"></picture></p>
 
-<details><summary>Inspect the leak</summary>
+<p>I published <a href="https://pub.dev/packages/flexi_ui">flexi_ui on pub.dev</a> to help Flutter layouts adapt to different screen sizes. My independent work also includes SeedSight and experiments with in-car UI constraints.</p>
 
-Six remain. Visit Memory Cavern to release both owners, recover the prism and light the crystals. Try building a dashboard at the Workshop next.
-
-</details>
-
-## Generate your own world
-
-Choose **Generate your world** in the Observatory. Enter a public GitHub handle to chart repository islands and save a [portable survey](WORLD_GENERATION.md).
-
-## About the creator
-
-I build production Flutter and Android applications. I’m studying Android platform internals and Android Automotive OS.
-
-[Email](mailto:akshaysavanoor@gmail.com) · [GitHub](https://github.com/akshaySavanoor)
-
-Independent project. Not affiliated with or approved by Mojang or Microsoft.
+<p><a name="contact"></a><strong>Contact</strong> · <a href="mailto:akshaysavanoor@gmail.com">Email Akshay</a> · <a href="https://www.linkedin.com/in/akshay-%E2%80%8E-967591236">LinkedIn</a> · <a href="https://github.com/akshaySavanoor">GitHub</a></p>
+<p><sub>Independent project. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</sub></p>
