@@ -27,7 +27,7 @@ function node(tag,text){
  return el
 }
 function show(w){
- $('status').textContent='Seed '+w.seed+' · '+w.sites.length+' projects · Roof colors group languages. Heights are decorative.'
+ $('status').textContent='Map ID '+w.seed+' · '+w.sites.length+' projects · Roof colors group languages. Heights are decorative.'
  const svg=terrain(w)
  const list=node('ol','')
  for(const r of w.sites){
@@ -53,30 +53,3 @@ $('lookup').onsubmit=async e=>{
  try{show(await collect($('login').value.trim().toLowerCase()))}
  catch(err){$('status').textContent=err.message}
 }
-const tasks={
- Signal:['Mark stale samples after tick three','Expire old data','Log samples'],
- Memory:['End with zero retained objects','Release buffers','Remove callbacks'],
- Locks:['Let one worker advance','Start worker A','Start worker B'],
- Village:['Stay within twelve comparisons','Index positions','Log queries'],
- Frames:['Stay within 16 ms','Cache layout','Batch draws']
-}
-function reset(){
- const kind=$('kind').value,[goal,...labels]=tasks[kind]
- $('task').textContent=goal
- $('controls').replaceChildren()
- const boxes=labels.map(label=>{
-  const box=node('input',''),wrap=node('label','')
-  box.type='checkbox'
-  wrap.append(box,' '+label)
-  $('controls').append(wrap)
-  return box
- })
- function update(){
-  const {ok,trace}=simulate(kind,...boxes.map(b=>b.checked))
-  $('trace').textContent=trace.map(x=>x??'expired').join(' → ')+(ok?' · Passed':' · Adjust controls')
- }
- boxes.forEach(b=>b.onchange=update)
- update()
-}
-$('kind').onchange=$('reset').onclick=reset
-reset()

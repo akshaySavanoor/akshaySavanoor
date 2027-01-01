@@ -26,15 +26,13 @@ jobs:
         run: |
           set -eu
           if [ "${{ inputs.target }}" = rollback ]; then
-            mkdir dist
-            git archive a803d26e0ef3a85316f3ffa31ffe9d1e364de8f0:site | tar -x -C dist
-          else
-            python3 tests/build.py
-            python3 tests/check.py
-            cd dist
-            sha256sum -c ../pages.sha256
-            test "$(find . -type f | wc -l)" = 14
+            git restore --source=6f47ee862774262b4907813cbb78d3d5fc1df921 -- site pages.sha256
           fi
+          python3 tests/build.py
+          python3 tests/check.py
+          cd dist
+          sha256sum -c ../pages.sha256
+          test "$(find . -type f | wc -l)" = 14
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
           path: dist

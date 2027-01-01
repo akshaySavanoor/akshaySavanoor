@@ -36,21 +36,3 @@ async function collect(login){
   return w
  }finally{busy=false}
 }
-// Each frame or cycle is synthetic. Replay identical inputs to verify repairs.
-function simulate(kind,a,b){
- let trace=[],held=0
- for(let i=1;i<=6;i++){
-  switch(kind){
-   case 'Memory':
-    held+=2
-    if(a)held--
-    if(b)held--
-    trace.push(held);break
-   case 'Locks':trace.push(a===b?0:i);break
-   case 'Village':trace.push(a?2*i:i*i);break
-   case 'Signal':trace.push(i<4?i:a?null:3);break
-   case 'Frames':trace.push(9+(a?2:7)+(b?3:6));break
-  }
- }
- return {trace,ok:({Memory:held===0,Locks:trace[5]===6,Village:trace[5]<=12,Signal:trace[5]===null,Frames:trace[5]<=16})[kind]}
-}

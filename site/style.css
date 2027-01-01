@@ -1,5 +1,5 @@
 *{box-sizing:border-box}body{margin:0;background:#0d171b;color:#e3ecea;font:17px/1.55 system-ui,sans-serif}
-main,header{width:min(1060px,94%);margin:auto}header,nav,.title,.brand,form,#controls,.toolbar button{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+main,header{width:min(1060px,94%);margin:auto}header,nav,.title,.brand,form,.toolbar button{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 header,.title{justify-content:space-between}header{padding:14px 0;border-bottom:2px solid #375055}nav{gap:22px}
 a{color:#9ae7c4;text-underline-offset:5px;font-weight:600}header a{text-decoration:none}.brand img{width:60px;border:2px solid #79927d}
 .brand{font:700 21px monospace;color:#fff7cf;gap:10px}.skip{position:absolute;left:-9999px}.skip:focus{position:static}
@@ -17,8 +17,8 @@ button:hover,a:hover{filter:brightness(1.2);text-decoration:underline}button:dis
 .panel{background:#152b2b;border:2px solid #3d6661;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 figure{margin:0;min-width:0}figure img{display:block;width:100%;border:2px solid #65807e}
 figcaption,.fine,footer{color:#bdceca;font-size:14px;margin-top:6px}
-form{align-items:end}input{display:block;margin-top:4px}label{font-weight:600}output{display:block;margin:18px 0;font:600 17px/1.6 monospace;color:#b8ebc4}
+form{align-items:end}input{display:block;margin-top:4px}label{font-weight:600}
 #output{overflow-wrap:anywhere}#output svg{width:100%;max-width:760px;display:block;image-rendering:pixelated}
 #output ol{columns:2;padding-left:32px}#output li{break-inside:avoid;padding:4px}footer{padding:20px 0 38px}
 @media(max-width:730px){body{font-size:16px}nav{gap:14px;font-size:15px}.panel{grid-template-columns:1fr;padding:16px}.toolbar button,.toolbar button[aria-pressed=true]{font-size:12px;display:grid;gap:4px;justify-items:center;padding:6px 1px}.toolbar img{width:50px}.title{gap:4px}small{font-size:12px}section{padding:20px 0}.pin{min-width:30px;height:30px;padding:0}#output ol{columns:1}}
-#controls input{display:inline;width:18px;height:18px;vertical-align:middle} .toolbar button{overflow-wrap:anywhere;min-width:0} #output svg{height:auto}
+.toolbar button{overflow-wrap:anywhere;min-width:0} #output svg{height:auto}
