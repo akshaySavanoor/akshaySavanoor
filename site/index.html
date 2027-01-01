@@ -1,26 +1,40 @@
 <!doctype html>
-<html lang="en">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SeedSight • The Creator’s World | Akshay Savanoor</title>
-<meta name="description" content="Explore Akshay Savanoor’s SeedSight observatory, reconstruct Flutter milestones and repair simulated machines.">
-<meta property="og:image" content="hero.png">
-<link rel="stylesheet" href="style.css">
-<header><a href="#home">◈　SeedSight　 /　 Atlas 01</a><a href="#about">Creator</a><a class="primary" href="https://seedsight.app/">Visit SeedSight.app ↗</a></header>
-<main id="home">
-<p class="tag">AKSHAY SAVANOOR　 /　 SOFTWARE ENGINEER</p>
-<h1>The Creator’s World</h1>
-<p>Every engineer has a story. Mine is a world.</p>
-<div class="layout">
-<section aria-label="World map">
-<div id="plate"><img id="still" src="hero.png" alt="Golden rings crown a turquoise observatory between four island workshops."><canvas hidden width="1440" height="810" id="scene" aria-label="World map. Choose a destination below."></canvas></div>
-<nav id="stops" aria-label="Travel"></nav>
-</section>
-<section id="panel" aria-live="polite"><h2>SeedSight Observatory</h2>Explore seed maps and 3D terrain at <a href="https://seedsight.app/">SeedSight.app</a>.</section>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Survival Valley · Akshay Savanoor, creator of SeedSight</title>
+<meta name="description" content="Visit Akshay Savanoor's valley, explore SeedSight and build a map from public GitHub projects.">
+<link rel="icon" type="image/svg+xml" href="art/seed-tile.svg"><link rel="stylesheet" href="style.css"><script defer src="engine.js"></script><script defer src="terrain.js"></script><script defer src="app.js"></script></head>
+<body>
+<a class="skip" href="#map">Skip to valley</a>
+<header><a href="https://seedsight.app/" class="brand"><img src="art/seed-tile.svg" alt="">SeedSight.app ↗</a>
+<nav aria-label="Main"><a href="#map">Valley</a><a href="#generate">World seed</a><a href="#lab">Lab</a><a href="#creator">Creator</a></nav></header>
+<main>
+<section id="map" aria-label="Survival valley">
+<div class="title"><div><small>AKSHAY SAVANOOR　 /　 SOFTWARE ENGINEER</small><h1>Survival valley</h1></div>
+<label>Season <select id="season"><option value="summer">Summer</option><option value="autumn">Autumn</option><option value="winter">Winter</option><option value="spring">Spring</option></select></label></div>
+<div class="terrain"><img id="land" src="valley/summer.jpg" alt="A mountain river, wooden bridge, wheat fields and a timber house">
+<button class="pin river" data-stop="0" aria-label="Waterfall · SeedSight">1</button>
+<button class="pin house" data-stop="1" aria-label="House · Flexi UI">2</button>
+<button class="pin road" data-stop="2" aria-label="Bridge · Android Automotive">3</button></div>
+<div class="toolbar" role="group" aria-label="Select a project">
+<button data-stop="0"><img src="art/seed-tile.svg" alt="">1 · SeedSight</button>
+<button data-stop="1"><img src="art/flex-tile.svg" alt="">2 · Flexi UI</button>
+<button data-stop="2"><img src="art/auto-tile.svg" alt="">3 · Automotive</button>
 </div>
-<details id="about" open><summary>About Akshay Savanoor</summary>
-<p>Software Engineer and creator of <a href="https://seedsight.app/">SeedSight</a>. I build Flutter and Android applications and study Android Automotive OS and platform internals.</p>
-<a href="https://github.com/akshaySavanoor/flutter_flexi">Flexi UI</a> · <a href="https://github.com/akshaySavanoor/AndroidAutomotive">Automotive templates</a> · <a href="mailto:akshaysavanoor@gmail.com">Email</a> · <a href="world.json" download>Download atlas JSON</a></details>
-<footer>Independent project. Not affiliated with or approved by Mojang or Microsoft.</footer>
-</main>
-<script src="terrain.js"></script><script src="engine.js"></script><script src="app.js"></script></html>
+<div class="panel" id="project" aria-live="polite">
+<div><small>01　 /　 WATERFALL</small><h2>SeedSight</h2><p>I built SeedSight to help players choose where to build. Locate villages and biomes on a Java seed map, then tilt the 3D view to see the surrounding terrain. Explore a world save locally in your browser.</p>
+<a class="primary" href="https://seedsight.app/">Open SeedSight.app ↗</a></div>
+<figure><img src="valley/map.png" alt="SeedSight map with structure markers and biome colors"><figcaption>Seed map · Structure discovery</figcaption></figure>
+</div></section>
+<section id="generate"><small>PUBLIC GITHUB DATA　 /　 MAP GENERATOR</small><h2>Make your world seed</h2>
+<p>Your public projects become buildings along a river. The same account keeps its seed. The map changes with the public repository list.</p>
+<form id="lookup"><label>GitHub username<input id="login" maxlength="39" required autocomplete="off" placeholder="akshaySavanoor"></label><button class="primary">Create map</button></form>
+<p class="fine">Two requests to GitHub on a cache miss. Up to 30 oldest public repositories before filtering out forks. No token, tracking or persistent storage.</p>
+<p role="status" id="status"></p><div id="output"></div></section>
+<section id="lab"><small>ENGINEERING LAB　 /　 SYNTHETIC TRACES</small><h2>Repair the signal</h2><label>Experiment <select id="kind"><option>Signal</option><option>Memory</option><option>Locks</option><option>Village</option><option>Frames</option></select></label>
+<p id="task"></p><div id="controls"></div><output id="trace"></output><button id="reset">Reset</button></section>
+<section id="creator"><small>ABOUT THE CREATOR</small><h2>Akshay Savanoor</h2>
+<p>I build production Android and Flutter apps, design application architecture and investigate application not responding (ANR) events and CPU bottlenecks. I study Android Automotive OS and AOSP independently.</p>
+<a href="https://github.com/akshaySavanoor">GitHub</a> · <a href="mailto:akshaysavanoor@gmail.com">Email me</a></section>
+<footer><a href="https://seedsight.app/credits.html">SeedSight image credits</a> · Independent project. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</footer>
+</main></body></html>

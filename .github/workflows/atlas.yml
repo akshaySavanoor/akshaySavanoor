@@ -1,44 +1,46 @@
-name: Atlas review
+name: Approved valley Pages
 on:
   workflow_dispatch:
     inputs:
-      publish:
-        description: Deploy approved main to Pages
-        type: boolean
-        default: false
-  schedule:
-    - cron: '17 6 * * 1'
+      target:
+        description: Select reviewed site
+        required: true
+        type: choice
+        options: [candidate, rollback]
 permissions:
   contents: read
 concurrency:
-  group: atlas
+  group: valley-pages
   cancel-in-progress: false
 jobs:
-  verify:
+  package:
+    if: github.ref == 'refs/heads/main' && github.repository == 'akshaySavanoor/akshaySavanoor'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: |
-          python3 -m pip install -r requirements.txt
-          python3 -m http.server 8231 --bind 127.0.0.1 --directory site &
-          python3 tests/check.py
-          python3 tests/portable.py previews/SeedSight.html
-      - name: Verify public repository metadata
-        env:
-          ATLAS_READ_TOKEN: ${{ github.token }}
+          fetch-depth: 0
+      - name: Select static files
         run: |
-          python3 tests/build.py --refresh
-          cat candidate.json
-      - if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+          set -eu
+          if [ "${{ inputs.target }}" = rollback ]; then
+            mkdir dist
+            git archive a803d26e0ef3a85316f3ffa31ffe9d1e364de8f0:site | tar -x -C dist
+          else
+            python3 tests/build.py
+            python3 tests/check.py
+            cd dist
+            sha256sum -c ../pages.sha256
+            test "$(find . -type f | wc -l)" = 14
+          fi
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
           path: dist
+          include-hidden-files: true
   publish:
-    needs: verify
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: package
     environment: github-pages
     runs-on: ubuntu-latest
     timeout-minutes: 10

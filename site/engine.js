@@ -4,29 +4,37 @@ function hash(value){
  return n>>>0
 }
 function generate(user,repos){
- const seed=hash('1/'+user.id)
- const sites=repos.filter(r=>r.private===false&&!r.fork&&r.owner.id===user.id)
+ if(!Number.isSafeInteger(user.id)||!valid(user.login)||!Array.isArray(repos))throw Error('Invalid GitHub response.')
+ const seed=hash('valley2/'+user.id)
+ const sites=repos.slice(0,30).filter(r=>r.private===false&&r.fork===false&&r.owner?.id===user.id&&
+  Number.isSafeInteger(r.id)&&/^[\w.-]{1,100}$/.test(r.name)&&!['.','..'].includes(r.name))
  .sort((a,b)=>a.id-b.id).map(r=>({
-  id:r.id,name:r.name,language:r.language||'Unknown',
-  x:hash(seed+'x'+r.id)%540+30,y:hash(seed+'y'+r.id)%180+70
+  id:r.id,name:r.name,language:typeof r.language==='string'?r.language.slice(0,50):'Unknown',
+  roof:hash(r.language||'Unknown')%5,levels:1+hash(seed+'/'+r.id)%3
  }))
- return {version:1,seed,name:['Amber','Coral','Indigo','Jade'][seed%4]+' Reach '+seed.toString(36),profile:user.html_url,sites}
+ return {version:2,seed,login:user.login,sites}
 }
+function valid(s){return typeof s==='string'&&/^[a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?$/i.test(s)&&!s.includes('--')}
 const cache=new Map()
+let busy=false
 async function collect(login){
- if(!/^[a-z0-9][a-z0-9-]{0,38}$/i.test(login))throw Error('Check username.')
+ if(!valid(login))throw Error('Check the GitHub username.')
  if(cache.has(login))return cache.get(login)
+ if(busy)throw Error('A request is already in progress.')
  async function read(path){
-  const r=await fetch('https://api.github.com/users/'+login+path,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)})
-  if(!r.ok)throw Error(r.status===404?'Profile unavailable.':'GitHub request failed or limited. Try later.')
+  const r=await fetch('https://api.github.com/users/'+login+path,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(12000)})
+  if(!r.ok)throw Error(r.status===404?'Profile unavailable.':'GitHub is unavailable or rate limited. Try later.')
   return r.json()
  }
- const u=await read('')
- const repos=await read('/repos?type=owner&sort=created&direction=asc&per_page=30&page=1')
- const w=generate(u,repos)
- if(cache.size>=8)cache.delete(cache.keys().next().value)
- cache.set(login,w)
- return w
+ busy=true
+ try{
+  const u=await read('')
+  const repos=await read('/repos?type=owner&sort=created&direction=asc&per_page=30&page=1')
+  const w=generate(u,repos)
+  if(cache.size>=8)cache.delete(cache.keys().next().value)
+  cache.set(login,w)
+  return w
+ }finally{busy=false}
 }
 // Each frame or cycle is synthetic. Replay identical inputs to verify repairs.
 function simulate(kind,a,b){
